@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.soloflow.pro'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.soloflow.pro"
+        minSdk 24
+        targetSdk 34
+        versionCode 20
+        versionName "2.0.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("soloflow-release.jks")
+            storePassword "soloflow2027"
+            keyAlias "soloflow"
+            keyPassword "soloflow2027"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
